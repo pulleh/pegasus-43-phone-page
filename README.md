@@ -6,6 +6,8 @@ A concept product page for a 375 px wide phone screen. Not a Nike site.
 - `size-grid.js` and `size-grid.css`: the reusable steady size grid.
 - `grid-test.html`: changes the stock and counts any size buttons that move.
 - `stock.js`: copy of the stock list that the pages load.
+- `shoe.svg` and `fonts/`: the main picture and the page font, with the font's license.
+- `speed-budget.json`: the speed and size limits the page must meet.
 - `Pegasus 43 size and stock list.json`: the source stock list.
 - `PROMPT_NOTES.md`: prompts, decisions and what is still missing.
 

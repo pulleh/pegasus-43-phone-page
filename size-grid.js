@@ -46,6 +46,7 @@ function steadySizeGrid(root, rows) {
     for (const s of sizes) {
       const off = s.stock === 'sold_out' || s.stock === 'loading';
       s.button.dataset.stock = s.stock;
+      s.button.dataset.testid = s.stock === 'sold_out' ? 'size-button-sold-out' : 'size-button';
       s.button.setAttribute('aria-disabled', off);
       s.button.setAttribute('aria-pressed', s === selected && !off);
       s.button.setAttribute('aria-label', `US men's ${s.size_us_men}, women's ${s.size_us_women}` +

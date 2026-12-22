@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="300" viewBox="0 0 375 300">
+  <defs>
+    <linearGradient id="up" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#34362f"/><stop offset="1" stop-color="#0d0e0b"/></linearGradient>
+    <linearGradient id="so" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9dcd0"/></linearGradient>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="3" cy="3" r="1" fill="#5b5e53"/></pattern>
+    <clipPath id="body"><path id="shape" d="M45 206C40 176 50 150 42 116C39 99 53 92 64 101C80 115 104 121 126 111C142 103 149 86 163 76C170 71 180 74 184 82C198 112 228 137 262 150C298 162 335 172 343 206Z"/></clipPath>
+  </defs>
+  <ellipse cx="194" cy="250" rx="158" ry="9" fill="#a5c30f"/>
+  <path d="M58 108C80 90 128 88 158 82L150 112C124 130 84 126 58 108Z" fill="#050604"/>
+  <use href="#shape" fill="url(#up)"/>
+  <g clip-path="url(#body)">
+    <path d="M190 100C226 142 290 158 350 178V210H186C204 178 204 138 190 100Z" fill="url(#mesh)"/>
+    <path d="M30 150C62 146 92 164 104 210H30Z" fill="#070806"/>
+    <path d="M300 160C312 176 316 192 314 210H350V160Z" fill="#070806"/>
+    <path d="M112 118C122 150 134 180 158 206M136 108C148 142 164 176 192 206" fill="none" stroke="#5b5e53" stroke-width="2"/>
+    <path d="M42 112C56 104 62 104 66 106L64 142C56 144 50 144 46 142Z" fill="#d2f526"/>
+  </g>
+  <path d="M163 76C170 71 180 74 184 82C198 112 228 137 262 150L248 160C208 146 174 116 158 84Z" fill="#23251f"/>
+  <g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M190 94L167 104M200 108L178 119M213 121L192 133M228 132L209 145M245 142L228 154"/></g>
+  <path d="M40 200C100 194 150 202 206 204C262 206 308 202 344 196C356 202 352 218 336 228C318 239 290 242 254 242H62C42 242 34 218 40 200Z" fill="url(#so)"/>
+  <path d="M44 218C110 212 170 224 232 222C280 221 318 216 350 208" fill="none" stroke="#a9ad9d" stroke-width="2"/>
+  <path d="M48 236H252C290 236 318 233 338 225C324 242 292 249 254 249H66C56 249 50 244 48 236Z" fill="#0d0e0b"/>
+  <path d="M92 236v13M126 236v13M160 236v13M194 236v13M228 236v13M262 236v12M294 234v11" stroke="#d2f526" stroke-width="3"/>
+</svg>

@@ -5,31 +5,39 @@
 <title>Pegasus 43 phone page</title>
 <meta name="claude:search" content="A phone-width concept product page for the Nike Pegasus 43 in Black/White-Volt. Shoppers see the shoe, name and price, then pick from a fixed grid of 26 size buttons where sold-out sizes stay in place, greyed out. Black and white on a bright volt picture band. Also: shoe product page, size picker, mobile shop mock-up.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="size-grid.css">
 <style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:swap}
+/* Arial resized to Archivo's measured width and height, so text keeps its size when the font arrives. */
+@font-face{font-family:"Archivo Fallback";src:local("Arial"),local("ArialMT");font-weight:400;size-adjust:98.2%;ascent-override:89.4%;descent-override:21.4%;line-gap-override:0%}
+@font-face{font-family:"Archivo Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:700;size-adjust:99.8%;ascent-override:88%;descent-override:21%;line-gap-override:0%}
+@font-face{font-family:"Archivo Wide Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:800;size-adjust:120.2%;ascent-override:73%;descent-override:17.5%;line-gap-override:0%}
+@font-face{font-family:"Archivo Price Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:700;size-adjust:105.4%;ascent-override:83.3%;descent-override:19.9%;line-gap-override:0%}
 :root{--around:light-dark(#e9eae4,#080906);--volt:#d2f526}
 *{box-sizing:border-box;min-width:0;margin:0}
-body{background:var(--around);color:var(--ink);font:16px/24px Archivo,"Helvetica Neue",Arial,sans-serif}
+body{background:var(--around);color:var(--ink);font:16px/24px Archivo,"Archivo Fallback",Arial,sans-serif}
 main{max-width:430px;margin:auto;background:var(--bg)}
 section{padding:16px}
 
 /* 1. Photo: 300px tall whether or not the picture loads */
 .photo{height:300px;background:var(--volt);position:relative;overflow:hidden}
-.photo svg,.photo img{display:block;width:100%;height:100%;object-fit:contain}
+.photo img{display:block;width:100%;height:300px;object-fit:contain}
 .photo figcaption{position:absolute;left:16px;top:10px;font-size:13px;line-height:20px;color:#0d0e0b}
 
 /* 2. Name and price: 120px */
 .name{height:120px}
+h1,h2{font-family:Archivo,"Archivo Wide Fallback",Arial,sans-serif}
 h1{font-size:24px;line-height:32px;font-weight:800;font-stretch:115%}
 .colorway{margin-top:4px;font-size:14px;line-height:20px;color:var(--soft)}
-.price{margin-top:8px;font-size:18px;line-height:24px;font-weight:700}
+.price{height:24px;margin-top:8px;overflow:hidden;font-family:Archivo,"Archivo Price Fallback",Arial,sans-serif;font-size:18px;line-height:24px;font-weight:700}
 
 /* 3. Size buttons: 376px */
 .sizes{height:376px}
 h2{font-size:18px;line-height:24px;font-weight:800;font-stretch:115%}
 .key{margin-top:4px;font-size:14px;line-height:20px;color:var(--soft)}
-#sizes{margin-top:12px}
+/* Holds the grid (252px) and status line (12 + 20px) before the script draws them. */
+#sizes{margin-top:12px;min-height:284px}
 
 /* 4 and 5. Tech copy and reviews: grow with their text */
 h3{font-size:16px;line-height:20px;font-weight:700;margin-top:16px}
@@ -43,44 +51,22 @@ h3+p{margin-top:4px}
 <body>
 <main>
   <figure class="photo">
-    <!-- Swap this drawing for <img src="shoe.jpg" alt="..."> when the product photo is ready. -->
-    <svg viewBox="0 0 375 300" role="img" aria-label="Drawing of a black running shoe with a white sole, seen from the side">
-      <defs>
-        <linearGradient id="up" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#34362f"/><stop offset="1" stop-color="#0d0e0b"/></linearGradient>
-        <linearGradient id="so" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9dcd0"/></linearGradient>
-        <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="3" cy="3" r="1" fill="#5b5e53"/></pattern>
-        <clipPath id="body"><path id="shape" d="M45 206C40 176 50 150 42 116C39 99 53 92 64 101C80 115 104 121 126 111C142 103 149 86 163 76C170 71 180 74 184 82C198 112 228 137 262 150C298 162 335 172 343 206Z"/></clipPath>
-      </defs>
-      <ellipse cx="194" cy="250" rx="158" ry="9" fill="#a5c30f"/>
-      <path d="M58 108C80 90 128 88 158 82L150 112C124 130 84 126 58 108Z" fill="#050604"/>
-      <use href="#shape" fill="url(#up)"/>
-      <g clip-path="url(#body)">
-        <path d="M190 100C226 142 290 158 350 178V210H186C204 178 204 138 190 100Z" fill="url(#mesh)"/>
-        <path d="M30 150C62 146 92 164 104 210H30Z" fill="#070806"/>
-        <path d="M300 160C312 176 316 192 314 210H350V160Z" fill="#070806"/>
-        <path d="M112 118C122 150 134 180 158 206M136 108C148 142 164 176 192 206" fill="none" stroke="#5b5e53" stroke-width="2"/>
-        <path d="M42 112C56 104 62 104 66 106L64 142C56 144 50 144 46 142Z" fill="#d2f526"/>
-      </g>
-      <path d="M163 76C170 71 180 74 184 82C198 112 228 137 262 150L248 160C208 146 174 116 158 84Z" fill="#23251f"/>
-      <g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M190 94L167 104M200 108L178 119M213 121L192 133M228 132L209 145M245 142L228 154"/></g>
-      <path d="M40 200C100 194 150 202 206 204C262 206 308 202 344 196C356 202 352 218 336 228C318 239 290 242 254 242H62C42 242 34 218 40 200Z" fill="url(#so)"/>
-      <path d="M44 218C110 212 170 224 232 222C280 221 318 216 350 208" fill="none" stroke="#a9ad9d" stroke-width="2"/>
-      <path d="M48 236H252C290 236 318 233 338 225C324 242 292 249 254 249H66C56 249 50 244 48 236Z" fill="#0d0e0b"/>
-      <path d="M92 236v13M126 236v13M160 236v13M194 236v13M228 236v13M262 236v12M294 234v11" stroke="#d2f526" stroke-width="3"/>
-    </svg>
+    <!-- For the product photo, change src and alt. Keep width, height and fetchpriority. -->
+    <img data-testid="main-photo" src="shoe.svg" width="375" height="300" fetchpriority="high" alt="Drawing of a black running shoe with a white sole, seen from the side">
     <figcaption>Drawing, product photo to come</figcaption>
   </figure>
 
   <section class="name">
-    <h1 id="name"></h1>
-    <p class="colorway" id="colorway"></p>
-    <p class="price" id="price"></p>
+    <!-- Written here so they show at first paint. The script below keeps them in step with stock.js. -->
+    <h1 id="name">Nike Pegasus 43</h1>
+    <p class="colorway" id="colorway">Black/White-Volt</p>
+    <p class="price" id="price" data-testid="price">$140</p>
   </section>
 
   <section class="sizes">
     <h2>Select size</h2>
     <p class="key">Top: US men’s. Bottom: US women’s.</p>
-    <div id="sizes"></div>
+    <div id="sizes" data-testid="size-grid"></div>
   </section>
 
   <section>
