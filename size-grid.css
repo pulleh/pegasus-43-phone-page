@@ -1,0 +1,17 @@
+/* Steady size grid. Pages can override these colours. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121310);--ink:light-dark(#0d0e0b,#f5f6f0);--soft:light-dark(#5a5c55,#b0b3a8);--line:light-dark(#8b8d85,#74776c);--off:light-dark(#ececea,#23251f);--offink:light-dark(#6b6d67,#8f9288)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* Six fixed 44px columns. In a 343px space (375px phone, 16px padding) the gaps are exactly 15px; elsewhere only the gaps change. */
+.size-grid{width:calc(100% - 4px);display:grid;grid-template-columns:repeat(6,44px);grid-auto-rows:44px;justify-content:space-between;row-gap:8px}
+.size-grid button{box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-family:inherit;cursor:pointer;touch-action:manipulation}
+.size-grid b{display:block;font-size:14px;line-height:17px;font-weight:700}
+.size-grid span{display:block;font-size:11px;line-height:13px;white-space:nowrap}
+/* States change colour only, never size, border width or position. */
+.size-grid button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.size-grid button[aria-disabled=true]{background:var(--off);border-color:var(--off);color:var(--offink);cursor:not-allowed}
+.size-grid button[data-stock=sold_out]{background:linear-gradient(to top right,transparent calc(50% - .6px),var(--line) calc(50% - .6px) calc(50% + .6px),transparent calc(50% + .6px)) var(--off)}
+.size-grid button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* Always 20px tall, so a stock message never pushes the page down. */
+.size-status{margin:12px 0 0;height:20px;font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

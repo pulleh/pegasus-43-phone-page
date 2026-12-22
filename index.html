@@ -6,10 +6,9 @@
 <meta name="claude:search" content="A phone-width concept product page for the Nike Pegasus 43 in Black/White-Volt. Shoppers see the shoe, name and price, then pick from a fixed grid of 26 size buttons where sold-out sizes stay in place, greyed out. Black and white on a bright volt picture band. Also: shoe product page, size picker, mobile shop mock-up.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="size-grid.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121310);--ink:light-dark(#0d0e0b,#f5f6f0);--soft:light-dark(#5a5c55,#b0b3a8);--line:light-dark(#8b8d85,#74776c);--off:light-dark(#ececea,#23251f);--offink:light-dark(#6b6d67,#8f9288);--around:light-dark(#e9eae4,#080906);--volt:#d2f526}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{--around:light-dark(#e9eae4,#080906);--volt:#d2f526}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{background:var(--around);color:var(--ink);font:16px/24px Archivo,"Helvetica Neue",Arial,sans-serif}
 main{max-width:430px;margin:auto;background:var(--bg)}
@@ -30,15 +29,7 @@ h1{font-size:24px;line-height:32px;font-weight:800;font-stretch:115%}
 .sizes{height:376px}
 h2{font-size:18px;line-height:24px;font-weight:800;font-stretch:115%}
 .key{margin-top:4px;font-size:14px;line-height:20px;color:var(--soft)}
-/* Six fixed 44px columns. At 375px the gaps are exactly 15px; on other phones only the gaps change. */
-.grid{margin-top:12px;width:calc(100% - 4px);display:grid;grid-template-columns:repeat(6,44px);grid-auto-rows:44px;justify-content:space-between;row-gap:8px}
-.grid button{width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-family:inherit;cursor:pointer;touch-action:manipulation}
-.grid b{display:block;font-size:14px;line-height:17px;font-weight:700}
-.grid span{display:block;font-size:11px;line-height:13px;white-space:nowrap}
-.grid button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.grid button[aria-disabled=true]{background:linear-gradient(to top right,transparent calc(50% - .6px),var(--line) calc(50% - .6px) calc(50% + .6px),transparent calc(50% + .6px)) var(--off);border-color:var(--off);color:var(--offink);cursor:not-allowed}
-.grid button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.status{margin-top:12px;height:20px;font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sizes{margin-top:12px}
 
 /* 4 and 5. Tech copy and reviews: grow with their text */
 h3{font-size:16px;line-height:20px;font-weight:700;margin-top:16px}
@@ -87,10 +78,9 @@ h3+p{margin-top:4px}
   </section>
 
   <section class="sizes">
-    <h2 id="pick">Select size</h2>
+    <h2>Select size</h2>
     <p class="key">Top: US men’s. Bottom: US women’s.</p>
-    <div class="grid" id="grid" role="group" aria-labelledby="pick"></div>
-    <p class="status" id="status" role="status">Tap a size to check stock.</p>
+    <div id="sizes"></div>
   </section>
 
   <section>
@@ -109,68 +99,15 @@ h3+p{margin-top:4px}
     <p class="note">Concept page for layout practice. Not a Nike site, and nothing is for sale here.</p>
   </section>
 </main>
+<script src="stock.js"></script>
+<script src="size-grid.js"></script>
 <script>
 {
-  // From "Pegasus 43 size and stock list.json", in display_order.
-  const shoe = {name: 'Nike Pegasus 43', colorway: 'Black/White-Volt', price: 140, style: 'HV7521-001'};
-  // [sku ending, US men's, US women's, EU, quantity, stock status]
-  const sizes = [
-    ['035', 3.5, 5, '35.5', 0, 'sold_out'],
-    ['040', 4, 5.5, '36', 4, 'low_stock'],
-    ['045', 4.5, 6, '36.5', 18, 'in_stock'],
-    ['050', 5, 6.5, '37.5', 26, 'in_stock'],
-    ['055', 5.5, 7, '38', 34, 'in_stock'],
-    ['060', 6, 7.5, '38.5', 47, 'in_stock'],
-    ['065', 6.5, 8, '39', 63, 'in_stock'],
-    ['070', 7, 8.5, '40', 88, 'in_stock'],
-    ['075', 7.5, 9, '40.5', 112, 'in_stock'],
-    ['080', 8, 9.5, '41', 164, 'in_stock'],
-    ['085', 8.5, 10, '42', 198, 'in_stock'],
-    ['090', 9, 10.5, '42.5', 3, 'low_stock'],
-    ['095', 9.5, 11, '43', 2, 'low_stock'],
-    ['100', 10, 11.5, '44', 0, 'sold_out'],
-    ['105', 10.5, 12, '44.5', 212, 'in_stock'],
-    ['110', 11, 12.5, '45', 5, 'low_stock'],
-    ['115', 11.5, 13, '45.5', 176, 'in_stock'],
-    ['120', 12, 13.5, '46', 138, 'in_stock'],
-    ['125', 12.5, 14, '47', 84, 'in_stock'],
-    ['130', 13, 14.5, '47.5', 71, 'in_stock'],
-    ['135', 13.5, 15, '48', 36, 'in_stock'],
-    ['140', 14, 15.5, '48.5', 29, 'in_stock'],
-    ['145', 14.5, 16, '49', 14, 'in_stock'],
-    ['150', 15, 16.5, '49.5', 1, 'low_stock'],
-    ['155', 15.5, 17, '50', 0, 'sold_out'],
-    ['160', 16, 17.5, '50.5', 0, 'sold_out']
-  ].map(([end, men, women, eu, left, stock]) => ({sku: `${shoe.style}-${end}`, men, women, eu, left, stock}));
-
   const $ = id => document.getElementById(id);
-  $('name').textContent = shoe.name;
-  $('colorway').textContent = shoe.colorway;
-  $('price').textContent = '$' + shoe.price;
-
-  const label = s => `M ${s.men} / W ${s.women}`;
-
-  // Every size is drawn, sold out or not, so each button keeps its own slot.
-  for (const s of sizes) {
-    const soldOut = s.stock === 'sold_out';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.dataset.sku = s.sku;
-    button.innerHTML = `<b>${s.men}</b><span>W ${s.women}</span>`;
-    button.setAttribute('aria-label', `US men's ${s.men}, women's ${s.women}${soldOut ? ', sold out' : ''}`);
-    button.setAttribute(soldOut ? 'aria-disabled' : 'aria-pressed', soldOut);
-    button.onclick = () => {
-      if (soldOut) {
-        const chosen = $('grid').querySelector('[aria-pressed=true]');
-        $('status').textContent = `${label(s)} is sold out.` + (chosen ? ` ${chosen.dataset.size} still selected.` : '');
-        return;
-      }
-      for (const b of $('grid').querySelectorAll('[aria-pressed]')) b.setAttribute('aria-pressed', b === button);
-      $('status').textContent = `${label(s)}, EU ${s.eu}. ` + (s.stock === 'low_stock' ? `Only ${s.left} left.` : 'In stock.');
-    };
-    button.dataset.size = 'M ' + s.men;
-    $('grid').append(button);
-  }
+  $('name').textContent = stock[0].product_name;
+  $('colorway').textContent = stock[0].colorway;
+  $('price').textContent = '$' + stock[0].price;
+  steadySizeGrid($('sizes'), stock);
 }
 </script>
 </body>
