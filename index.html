@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pegasus 43 phone page</title>
+<meta name="claude:search" content="A phone-width concept product page for the Nike Pegasus 43 in Black/White-Volt. Shoppers see the shoe, name and price, then pick from a fixed grid of 26 size buttons where sold-out sizes stay in place, greyed out. Black and white on a bright volt picture band. Also: shoe product page, size picker, mobile shop mock-up.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121310);--ink:light-dark(#0d0e0b,#f5f6f0);--soft:light-dark(#5a5c55,#b0b3a8);--line:light-dark(#8b8d85,#74776c);--off:light-dark(#ececea,#23251f);--offink:light-dark(#6b6d67,#8f9288);--around:light-dark(#e9eae4,#080906);--volt:#d2f526}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--around);color:var(--ink);font:16px/24px Archivo,"Helvetica Neue",Arial,sans-serif}
+main{max-width:430px;margin:auto;background:var(--bg)}
+section{padding:16px}
+
+/* 1. Photo: 300px tall whether or not the picture loads */
+.photo{height:300px;background:var(--volt);position:relative;overflow:hidden}
+.photo svg,.photo img{display:block;width:100%;height:100%;object-fit:contain}
+.photo figcaption{position:absolute;left:16px;top:10px;font-size:13px;line-height:20px;color:#0d0e0b}
+
+/* 2. Name and price: 120px */
+.name{height:120px}
+h1{font-size:24px;line-height:32px;font-weight:800;font-stretch:115%}
+.colorway{margin-top:4px;font-size:14px;line-height:20px;color:var(--soft)}
+.price{margin-top:8px;font-size:18px;line-height:24px;font-weight:700}
+
+/* 3. Size buttons: 376px */
+.sizes{height:376px}
+h2{font-size:18px;line-height:24px;font-weight:800;font-stretch:115%}
+.key{margin-top:4px;font-size:14px;line-height:20px;color:var(--soft)}
+/* Six fixed 44px columns. At 375px the gaps are exactly 15px; on other phones only the gaps change. */
+.grid{margin-top:12px;width:calc(100% - 4px);display:grid;grid-template-columns:repeat(6,44px);grid-auto-rows:44px;justify-content:space-between;row-gap:8px}
+.grid button{width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-family:inherit;cursor:pointer;touch-action:manipulation}
+.grid b{display:block;font-size:14px;line-height:17px;font-weight:700}
+.grid span{display:block;font-size:11px;line-height:13px;white-space:nowrap}
+.grid button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grid button[aria-disabled=true]{background:linear-gradient(to top right,transparent calc(50% - .6px),var(--line) calc(50% - .6px) calc(50% + .6px),transparent calc(50% + .6px)) var(--off);border-color:var(--off);color:var(--offink);cursor:not-allowed}
+.grid button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.status{margin-top:12px;height:20px;font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 4 and 5. Tech copy and reviews: grow with their text */
+h3{font-size:16px;line-height:20px;font-weight:700;margin-top:16px}
+h2+h3{margin-top:12px}
+h3+p{margin-top:4px}
+.reviews h2+p{margin-top:12px}
+.note{margin-top:16px;font-size:13px;line-height:20px;color:var(--soft)}
+@media(min-width:600px){main{max-width:375px}}
+</style>
+</head>
+<body>
+<main>
+  <figure class="photo">
+    <!-- Swap this drawing for <img src="shoe.jpg" alt="..."> when the product photo is ready. -->
+    <svg viewBox="0 0 375 300" role="img" aria-label="Drawing of a black running shoe with a white sole, seen from the side">
+      <defs>
+        <linearGradient id="up" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#34362f"/><stop offset="1" stop-color="#0d0e0b"/></linearGradient>
+        <linearGradient id="so" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9dcd0"/></linearGradient>
+        <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="3" cy="3" r="1" fill="#5b5e53"/></pattern>
+        <clipPath id="body"><path id="shape" d="M45 206C40 176 50 150 42 116C39 99 53 92 64 101C80 115 104 121 126 111C142 103 149 86 163 76C170 71 180 74 184 82C198 112 228 137 262 150C298 162 335 172 343 206Z"/></clipPath>
+      </defs>
+      <ellipse cx="194" cy="250" rx="158" ry="9" fill="#a5c30f"/>
+      <path d="M58 108C80 90 128 88 158 82L150 112C124 130 84 126 58 108Z" fill="#050604"/>
+      <use href="#shape" fill="url(#up)"/>
+      <g clip-path="url(#body)">
+        <path d="M190 100C226 142 290 158 350 178V210H186C204 178 204 138 190 100Z" fill="url(#mesh)"/>
+        <path d="M30 150C62 146 92 164 104 210H30Z" fill="#070806"/>
+        <path d="M300 160C312 176 316 192 314 210H350V160Z" fill="#070806"/>
+        <path d="M112 118C122 150 134 180 158 206M136 108C148 142 164 176 192 206" fill="none" stroke="#5b5e53" stroke-width="2"/>
+        <path d="M42 112C56 104 62 104 66 106L64 142C56 144 50 144 46 142Z" fill="#d2f526"/>
+      </g>
+      <path d="M163 76C170 71 180 74 184 82C198 112 228 137 262 150L248 160C208 146 174 116 158 84Z" fill="#23251f"/>
+      <g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M190 94L167 104M200 108L178 119M213 121L192 133M228 132L209 145M245 142L228 154"/></g>
+      <path d="M40 200C100 194 150 202 206 204C262 206 308 202 344 196C356 202 352 218 336 228C318 239 290 242 254 242H62C42 242 34 218 40 200Z" fill="url(#so)"/>
+      <path d="M44 218C110 212 170 224 232 222C280 221 318 216 350 208" fill="none" stroke="#a9ad9d" stroke-width="2"/>
+      <path d="M48 236H252C290 236 318 233 338 225C324 242 292 249 254 249H66C56 249 50 244 48 236Z" fill="#0d0e0b"/>
+      <path d="M92 236v13M126 236v13M160 236v13M194 236v13M228 236v13M262 236v12M294 234v11" stroke="#d2f526" stroke-width="3"/>
+    </svg>
+    <figcaption>Drawing, product photo to come</figcaption>
+  </figure>
+
+  <section class="name">
+    <h1 id="name"></h1>
+    <p class="colorway" id="colorway"></p>
+    <p class="price" id="price"></p>
+  </section>
+
+  <section class="sizes">
+    <h2 id="pick">Select size</h2>
+    <p class="key">Top: US men’s. Bottom: US women’s.</p>
+    <div class="grid" id="grid" role="group" aria-labelledby="pick"></div>
+    <p class="status" id="status" role="status">Tap a size to check stock.</p>
+  </section>
+
+  <section>
+    <h2>The tech</h2>
+    <h3>Cushioning</h3>
+    <p>Midsole details go here once the official Pegasus 43 specs are confirmed.</p>
+    <h3>Upper</h3>
+    <p>Material and fit details go here once the official specs are confirmed.</p>
+    <h3>Sizing</h3>
+    <p>26 sizes, from M 3.5 / W 5 to M 16 / W 17.5. The women’s number is always 1.5 above the men’s.</p>
+  </section>
+
+  <section class="reviews">
+    <h2>Reviews</h2>
+    <p>No reviews yet. The average rating and review cards will go here.</p>
+    <p class="note">Concept page for layout practice. Not a Nike site, and nothing is for sale here.</p>
+  </section>
+</main>
+<script>
+{
+  // From "Pegasus 43 size and stock list.json", in display_order.
+  const shoe = {name: 'Nike Pegasus 43', colorway: 'Black/White-Volt', price: 140, style: 'HV7521-001'};
+  // [sku ending, US men's, US women's, EU, quantity, stock status]
+  const sizes = [
+    ['035', 3.5, 5, '35.5', 0, 'sold_out'],
+    ['040', 4, 5.5, '36', 4, 'low_stock'],
+    ['045', 4.5, 6, '36.5', 18, 'in_stock'],
+    ['050', 5, 6.5, '37.5', 26, 'in_stock'],
+    ['055', 5.5, 7, '38', 34, 'in_stock'],
+    ['060', 6, 7.5, '38.5', 47, 'in_stock'],
+    ['065', 6.5, 8, '39', 63, 'in_stock'],
+    ['070', 7, 8.5, '40', 88, 'in_stock'],
+    ['075', 7.5, 9, '40.5', 112, 'in_stock'],
+    ['080', 8, 9.5, '41', 164, 'in_stock'],
+    ['085', 8.5, 10, '42', 198, 'in_stock'],
+    ['090', 9, 10.5, '42.5', 3, 'low_stock'],
+    ['095', 9.5, 11, '43', 2, 'low_stock'],
+    ['100', 10, 11.5, '44', 0, 'sold_out'],
+    ['105', 10.5, 12, '44.5', 212, 'in_stock'],
+    ['110', 11, 12.5, '45', 5, 'low_stock'],
+    ['115', 11.5, 13, '45.5', 176, 'in_stock'],
+    ['120', 12, 13.5, '46', 138, 'in_stock'],
+    ['125', 12.5, 14, '47', 84, 'in_stock'],
+    ['130', 13, 14.5, '47.5', 71, 'in_stock'],
+    ['135', 13.5, 15, '48', 36, 'in_stock'],
+    ['140', 14, 15.5, '48.5', 29, 'in_stock'],
+    ['145', 14.5, 16, '49', 14, 'in_stock'],
+    ['150', 15, 16.5, '49.5', 1, 'low_stock'],
+    ['155', 15.5, 17, '50', 0, 'sold_out'],
+    ['160', 16, 17.5, '50.5', 0, 'sold_out']
+  ].map(([end, men, women, eu, left, stock]) => ({sku: `${shoe.style}-${end}`, men, women, eu, left, stock}));
+
+  const $ = id => document.getElementById(id);
+  $('name').textContent = shoe.name;
+  $('colorway').textContent = shoe.colorway;
+  $('price').textContent = '$' + shoe.price;
+
+  const label = s => `M ${s.men} / W ${s.women}`;
+
+  // Every size is drawn, sold out or not, so each button keeps its own slot.
+  for (const s of sizes) {
+    const soldOut = s.stock === 'sold_out';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.sku = s.sku;
+    button.innerHTML = `<b>${s.men}</b><span>W ${s.women}</span>`;
+    button.setAttribute('aria-label', `US men's ${s.men}, women's ${s.women}${soldOut ? ', sold out' : ''}`);
+    button.setAttribute(soldOut ? 'aria-disabled' : 'aria-pressed', soldOut);
+    button.onclick = () => {
+      if (soldOut) {
+        const chosen = $('grid').querySelector('[aria-pressed=true]');
+        $('status').textContent = `${label(s)} is sold out.` + (chosen ? ` ${chosen.dataset.size} still selected.` : '');
+        return;
+      }
+      for (const b of $('grid').querySelectorAll('[aria-pressed]')) b.setAttribute('aria-pressed', b === button);
+      $('status').textContent = `${label(s)}, EU ${s.eu}. ` + (s.stock === 'low_stock' ? `Only ${s.left} left.` : 'In stock.');
+    };
+    button.dataset.size = 'M ' + s.men;
+    $('grid').append(button);
+  }
+}
+</script>
+</body>
+</html>
